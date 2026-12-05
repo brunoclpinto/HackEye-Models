@@ -1,0 +1,22 @@
+# models/
+
+Our trained models. Only `*HackEye*` files are tracked in git (`.gitignore`: `models/*` is ignored except `!models/*HackEye*`); base models live in `~/models`.
+Naming rule: `<Model>-HackEye<app version 26.x.x>[-<classes>][-<train res>]` (the full HackEye version the model shipped in; the minor is dropped only when 0). A retrain takes the version it ships in.
+HackEye mounts this dir read-only as `/hackeye-models`.
+
+| File | Role | Source / docs |
+|---|---|---|
+| `Yolo26m-sem-HackEye26.1-48-1280.pt` | App release v26.1.0: m, 48-class merged taxonomy, 1280; the Lab's default seg model and the student's teacher | `training/`, PROGRESS.md |
+| `Yolo26x-sem-Vistas124-HackEye-1280.pt` | Dataset creation (x, 124-class Vistas, 1280), not shipped in the app | `training/`, PROGRESS.md "X-1280 run" |
+| `Student-HackEye26.4.2-48-736.pt` | Perception student (seg 48 classes + metric ray depth), torch checkpoint, 58 MB, sha256 `51b010fb...` | `learned/student/` |
+| `Student-HackEye26.4.2-48-736-int8.mlpackage/` | The student as one Core ML package (INT8 weights, enumerated 1280x736 / 736x1280), 13 MB | `learned/student/` (`export_coreml.py`) |
+| `Steps-HackEye26.4.4.json` | Learned walking speed: ridge step length (7 coefficients + intercept, LORO report) | `learned/position/` |
+| `BirdsEye-HackEye26.4.5-736.pt` | Bird's-eye refiner (U-Net, torch checkpoint with thresholds), 4.1 MB, sha256 `9b7b4154...` | `learned/birdseye/` |
+| `Tracks-HackEye26.4.6.pt` | Tracking head: association MLP + path predictor, numpy archive under the `.pt` name, 143 KB | `learned/tracking/` |
+| `Decision-HackEye26.4.8.pt` | Decision head (beep / speak MLP), numpy archive under the `.pt` name, 33 KB | `learned/decision/` |
+| `Decision-HackEye26.4.8-distilled.pt` | its distilled base (what the Lab's Retrain fine-tunes from) | `learned/decision/` |
+| `Decision-HackEye26.4.8-replay.npz` | the rehearsal sample used by the fine-tune | `learned/decision/` |
+| `Decision-HackEye26.4.8-report.json` | the training report (distillation, thresholds, fold scores) | `learned/decision/` |
+
+The v26.4.9 student candidates (c1-c3, not released) are not here; they are run outputs in `~/media/hackeye-models/learned/student/`.
+Moved here from HackEye `models/` and `common/config/steps.json` in v26.4.10 (renamed to the full version of the release they shipped in).

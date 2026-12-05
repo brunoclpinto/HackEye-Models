@@ -1,0 +1,264 @@
+{
+ "features": [
+  "cadenceHz",
+  "bobRms",
+  "swayRms",
+  "accelStd",
+  "gyroRms",
+  "userHeightM",
+  "mountHead"
+ ],
+ "windowS": 2.0,
+ "stepRangeM": [
+  0.3,
+  1.4
+ ],
+ "mean": [
+  1.9522834993723954,
+  3.7134763016726433,
+  1.6742410631812386,
+  3.739396210428422,
+  0.48912000037758235,
+  1.779999999999971,
+  0.7581426992091164
+ ],
+ "scale": [
+  0.12827224681326238,
+  0.6878403073225778,
+  0.26865795530370923,
+  0.6831260994320664,
+  0.151838418635826,
+  1.0,
+  0.4282082984308462
+ ],
+ "coef": [
+  -0.03179119826770724,
+  0.07469920102930228,
+  -0.0036407053798865495,
+  0.0072960007038235936,
+  0.005325716862114415,
+  0.0,
+  0.025171794476157208
+ ],
+ "intercept": 0.8257454565712763,
+ "lambda": 0.1,
+ "version": "v26.4.4",
+ "trainingRecordings": [
+  "Chest-center-0001",
+  "Chest-center-0003",
+  "Chest-center-0005",
+  "Chest-center-0007",
+  "Head-center-0001",
+  "Head-center-0003",
+  "Head-center-0004",
+  "Head-center-0005",
+  "Head-center-0006",
+  "Head-center-0007",
+  "Head-center-0008",
+  "Head-center-0009",
+  "Head-center-0010",
+  "Head-center-0011"
+ ],
+ "excludedRecordings": [
+  "Chest-center-0002",
+  "Chest-center-0004",
+  "Chest-center-0006",
+  "Chest-center-0008",
+  "Head-center-0002"
+ ],
+ "excludedRule": "names ['Chest-center-0004', 'Head-center-0002'] and source height <= 1080",
+ "trainingWindows": 11759,
+ "rawCoefficients": {
+  "cadenceHz": -0.24784159518144705,
+  "bobRms": 0.10859962731766815,
+  "swayRms": -0.013551451978300245,
+  "accelStd": 0.0106803132099466,
+  "gyroRms": 0.03507489678806377,
+  "userHeightM": 0.0,
+  "mountHead": 0.058783995005230724
+ },
+ "rawIntercept": 0.8273483553380604,
+ "loro": {
+  "lambda": 0.1,
+  "perRecording": {
+   "Chest-center-0001": {
+    "modelRatio": 0.9192630250989711,
+    "ruleRatio": 0.7995337629489138,
+    "segments": 105,
+    "windows": 1059,
+    "windowRelErrModel": 0.09242708077011323,
+    "windowRelErrRule": 0.20424559951415844,
+    "excluded": false
+   },
+   "Chest-center-0002": {
+    "modelRatio": 1.0751435813207257,
+    "ruleRatio": 1.018139213627793,
+    "segments": 211,
+    "windows": 2016,
+    "windowRelErrModel": 0.12886784826655703,
+    "windowRelErrRule": 0.11556205375798875,
+    "excluded": true
+   },
+   "Chest-center-0003": {
+    "modelRatio": 1.0710555768259968,
+    "ruleRatio": 1.0126356356190191,
+    "segments": 55,
+    "windows": 557,
+    "windowRelErrModel": 0.09099968055968123,
+    "windowRelErrRule": 0.07120832422755535,
+    "excluded": false
+   },
+   "Chest-center-0004": {
+    "modelRatio": 1.0419901920044836,
+    "ruleRatio": 1.0040433995301594,
+    "segments": 89,
+    "windows": 762,
+    "windowRelErrModel": 0.06640509995585718,
+    "windowRelErrRule": 0.09379669605365523,
+    "excluded": true
+   },
+   "Chest-center-0005": {
+    "modelRatio": 1.0091830731274785,
+    "ruleRatio": 1.0852469505962639,
+    "segments": 16,
+    "windows": 169,
+    "windowRelErrModel": 0.054498187802980415,
+    "windowRelErrRule": 0.1211427420229553,
+    "excluded": false
+   },
+   "Chest-center-0006": {
+    "modelRatio": 1.117114708920919,
+    "ruleRatio": 1.0637566797041231,
+    "segments": 211,
+    "windows": 2104,
+    "windowRelErrModel": 0.1380978241143713,
+    "windowRelErrRule": 0.12667034027778107,
+    "excluded": true
+   },
+   "Chest-center-0007": {
+    "modelRatio": 1.011519050477407,
+    "ruleRatio": 0.7940670418283529,
+    "segments": 105,
+    "windows": 1059,
+    "windowRelErrModel": 0.06581447261026688,
+    "windowRelErrRule": 0.21382923060888598,
+    "excluded": false
+   },
+   "Chest-center-0008": {
+    "modelRatio": 1.077027138607043,
+    "ruleRatio": 1.0007801818507556,
+    "segments": 192,
+    "windows": 1929,
+    "windowRelErrModel": 0.11095372831541041,
+    "windowRelErrRule": 0.12636289887399166,
+    "excluded": true
+   },
+   "Head-center-0001": {
+    "modelRatio": 0.9715881339225786,
+    "ruleRatio": 0.9942880643227995,
+    "segments": 105,
+    "windows": 1059,
+    "windowRelErrModel": 0.06704361035802509,
+    "windowRelErrRule": 0.06862684023334867,
+    "excluded": false
+   },
+   "Head-center-0002": {
+    "modelRatio": 1.0134383015655668,
+    "ruleRatio": 0.8210874076757837,
+    "segments": 105,
+    "windows": 1059,
+    "windowRelErrModel": 0.05863639361917151,
+    "windowRelErrRule": 0.1967875913232181,
+    "excluded": true
+   },
+   "Head-center-0003": {
+    "modelRatio": 0.9909122232514745,
+    "ruleRatio": 1.000443412911047,
+    "segments": 105,
+    "windows": 1059,
+    "windowRelErrModel": 0.09137080351165709,
+    "windowRelErrRule": 0.09304913155594345,
+    "excluded": false
+   },
+   "Head-center-0004": {
+    "modelRatio": 1.0097797036906653,
+    "ruleRatio": 1.024566445838082,
+    "segments": 105,
+    "windows": 1058,
+    "windowRelErrModel": 0.10454871261326246,
+    "windowRelErrRule": 0.09996793218138544,
+    "excluded": false
+   },
+   "Head-center-0005": {
+    "modelRatio": 0.9966084855843917,
+    "ruleRatio": 0.9982257135176114,
+    "segments": 105,
+    "windows": 1059,
+    "windowRelErrModel": 0.07576604013793839,
+    "windowRelErrRule": 0.07837967560993109,
+    "excluded": false
+   },
+   "Head-center-0006": {
+    "modelRatio": 0.9921546195435601,
+    "ruleRatio": 0.9826772322246242,
+    "segments": 105,
+    "windows": 1059,
+    "windowRelErrModel": 0.07072859089768278,
+    "windowRelErrRule": 0.07133369967880601,
+    "excluded": false
+   },
+   "Head-center-0007": {
+    "modelRatio": 0.9759028539222631,
+    "ruleRatio": 0.9797700029296341,
+    "segments": 105,
+    "windows": 1059,
+    "windowRelErrModel": 0.06823676377108594,
+    "windowRelErrRule": 0.0682655846219968,
+    "excluded": false
+   },
+   "Head-center-0008": {
+    "modelRatio": 0.968380403938329,
+    "ruleRatio": 0.9644879292565796,
+    "segments": 76,
+    "windows": 767,
+    "windowRelErrModel": 0.06388051150132673,
+    "windowRelErrRule": 0.07385106459644679,
+    "excluded": false
+   },
+   "Head-center-0009": {
+    "modelRatio": 0.9533649833119692,
+    "ruleRatio": 1.0000727840757835,
+    "segments": 78,
+    "windows": 787,
+    "windowRelErrModel": 0.0776862387601223,
+    "windowRelErrRule": 0.07866274854643966,
+    "excluded": false
+   },
+   "Head-center-0010": {
+    "modelRatio": 1.037707057236212,
+    "ruleRatio": 0.9328482899133981,
+    "segments": 43,
+    "windows": 441,
+    "windowRelErrModel": 0.06436760432364644,
+    "windowRelErrRule": 0.15714344954740184,
+    "excluded": false
+   },
+   "Head-center-0011": {
+    "modelRatio": 1.028667466950555,
+    "ruleRatio": 0.8991871567565808,
+    "segments": 56,
+    "windows": 567,
+    "windowRelErrModel": 0.05013465056159107,
+    "windowRelErrRule": 0.13052569723025856,
+    "excluded": false
+   }
+  },
+  "summary": {
+   "trainingRecordings": 14,
+   "modelMedianAbsLogRatio": 0.02632823784649448,
+   "ruleMedianAbsLogRatio": 0.02235348459446885,
+   "modelMeanAbsLogRatio": 0.02870987219717558,
+   "ruleMeanAbsLogRatio": 0.05934389161555577
+  }
+ }
+}

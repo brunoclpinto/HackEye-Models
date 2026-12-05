@@ -1,0 +1,236 @@
+{
+ "distill": {
+  "log": {
+   "epoch": 30,
+   "train": 0.04862891165553325,
+   "val": 0.05415560305118561
+  },
+  "thresholds": {
+   "beep": 0.25,
+   "speak": 0.4
+  },
+  "val": {
+   "beepF1VsRule": 0.9151138716356108,
+   "beepLearnedRate": 0.3117283950617284,
+   "beepRuleRate": 0.2845679012345679,
+   "rows": 1620.0,
+   "speakF1VsRule": 0.9978213507625272,
+   "speakLearnedRate": 0.9938271604938271,
+   "speakRuleRate": 0.9895061728395061
+  }
+ },
+ "final": {
+  "thresholds": {
+   "beep": 0.35,
+   "speak": 0.4
+  },
+  "trainedOnReviewRows": {
+   "beepKept": 120,
+   "beepNeg": 9,
+   "beepPos": 122,
+   "beepWrongSaid": 3,
+   "ruleBeepKept": 121,
+   "ruleBeepWrongSaid": 9,
+   "ruleSpeakKept": 65,
+   "ruleSpeakWrongSaid": 9,
+   "speakKept": 65,
+   "speakNeg": 9,
+   "speakPos": 65,
+   "speakWrongSaid": 7
+  },
+  "val": {
+   "beepF1VsRule": 0.9096509240246407,
+   "beepLearnedRate": 0.31666666666666665,
+   "beepRuleRate": 0.2845679012345679,
+   "rows": 1620.0,
+   "speakF1VsRule": 0.9975046787273861,
+   "speakLearnedRate": 0.9895061728395061,
+   "speakRuleRate": 0.9895061728395061
+  }
+ },
+ "folds": {
+  "4929_review3": {
+   "beepKept": 1,
+   "beepNeg": 0,
+   "beepPos": 1,
+   "beepWrongSaid": 0,
+   "ruleBeepKept": 1,
+   "ruleBeepWrongSaid": 0,
+   "ruleSpeakKept": 2,
+   "ruleSpeakWrongSaid": 0,
+   "speakKept": 2,
+   "speakNeg": 0,
+   "speakPos": 2,
+   "speakWrongSaid": 0,
+   "thresholds": {
+    "beep": 0.35,
+    "speak": 0.4
+   }
+  },
+  "4929_review4": {
+   "beepKept": 2,
+   "beepNeg": 0,
+   "beepPos": 3,
+   "beepWrongSaid": 0,
+   "ruleBeepKept": 2,
+   "ruleBeepWrongSaid": 0,
+   "ruleSpeakKept": 6,
+   "ruleSpeakWrongSaid": 1,
+   "speakKept": 6,
+   "speakNeg": 1,
+   "speakPos": 6,
+   "speakWrongSaid": 1,
+   "thresholds": {
+    "beep": 0.35,
+    "speak": 0.6
+   }
+  },
+  "4929_review5": {
+   "beepKept": 1,
+   "beepNeg": 0,
+   "beepPos": 1,
+   "beepWrongSaid": 0,
+   "ruleBeepKept": 1,
+   "ruleBeepWrongSaid": 0,
+   "ruleSpeakKept": 2,
+   "ruleSpeakWrongSaid": 0,
+   "speakKept": 2,
+   "speakNeg": 0,
+   "speakPos": 2,
+   "speakWrongSaid": 0,
+   "thresholds": {
+    "beep": 0.35,
+    "speak": 0.4
+   }
+  },
+  "4929_review6": {
+   "beepKept": 2,
+   "beepNeg": 0,
+   "beepPos": 2,
+   "beepWrongSaid": 0,
+   "ruleBeepKept": 2,
+   "ruleBeepWrongSaid": 0,
+   "ruleSpeakKept": 8,
+   "ruleSpeakWrongSaid": 0,
+   "speakKept": 7,
+   "speakNeg": 0,
+   "speakPos": 8,
+   "speakWrongSaid": 0,
+   "thresholds": {
+    "beep": 0.35,
+    "speak": 0.55
+   }
+  },
+  "chest0004_review10": {
+   "beepKept": 22,
+   "beepNeg": 8,
+   "beepPos": 22,
+   "beepWrongSaid": 8,
+   "ruleBeepKept": 22,
+   "ruleBeepWrongSaid": 8,
+   "ruleSpeakKept": 8,
+   "ruleSpeakWrongSaid": 3,
+   "speakKept": 7,
+   "speakNeg": 3,
+   "speakPos": 8,
+   "speakWrongSaid": 3,
+   "thresholds": {
+    "beep": 0.45,
+    "speak": 0.45
+   }
+  },
+  "chest0004_review11": {
+   "beepKept": 64,
+   "beepNeg": 0,
+   "beepPos": 69,
+   "beepWrongSaid": 0,
+   "ruleBeepKept": 69,
+   "ruleBeepWrongSaid": 0,
+   "ruleSpeakKept": 20,
+   "ruleSpeakWrongSaid": 2,
+   "speakKept": 20,
+   "speakNeg": 2,
+   "speakPos": 20,
+   "speakWrongSaid": 2,
+   "thresholds": {
+    "beep": 0.45,
+    "speak": 0.4
+   }
+  },
+  "chest0004_review7": {
+   "beepKept": 1,
+   "beepNeg": 0,
+   "beepPos": 1,
+   "beepWrongSaid": 0,
+   "ruleBeepKept": 1,
+   "ruleBeepWrongSaid": 0,
+   "ruleSpeakKept": 1,
+   "ruleSpeakWrongSaid": 0,
+   "speakKept": 1,
+   "speakNeg": 0,
+   "speakPos": 1,
+   "speakWrongSaid": 0,
+   "thresholds": {
+    "beep": 0.35,
+    "speak": 0.4
+   }
+  },
+  "chest0004_review8": {
+   "beepKept": 10,
+   "beepNeg": 0,
+   "beepPos": 10,
+   "beepWrongSaid": 0,
+   "ruleBeepKept": 10,
+   "ruleBeepWrongSaid": 0,
+   "ruleSpeakKept": 15,
+   "ruleSpeakWrongSaid": 0,
+   "speakKept": 14,
+   "speakNeg": 0,
+   "speakPos": 15,
+   "speakWrongSaid": 0,
+   "thresholds": {
+    "beep": 0.35,
+    "speak": 0.65
+   }
+  },
+  "chest0004_review9": {
+   "beepKept": 13,
+   "beepNeg": 1,
+   "beepPos": 13,
+   "beepWrongSaid": 1,
+   "ruleBeepKept": 13,
+   "ruleBeepWrongSaid": 1,
+   "ruleSpeakKept": 3,
+   "ruleSpeakWrongSaid": 3,
+   "speakKept": 3,
+   "speakNeg": 3,
+   "speakPos": 3,
+   "speakWrongSaid": 3,
+   "thresholds": {
+    "beep": 0.35,
+    "speak": 0.3
+   }
+  }
+ },
+ "pooledHeldOut": {
+  "beepKept": 116,
+  "beepNeg": 9,
+  "beepPos": 122,
+  "beepWrongSaid": 9,
+  "ruleBeepKept": 121,
+  "ruleBeepWrongSaid": 9,
+  "ruleSpeakKept": 65,
+  "ruleSpeakWrongSaid": 9,
+  "speakKept": 62,
+  "speakNeg": 9,
+  "speakPos": 65,
+  "speakWrongSaid": 9
+ },
+ "reviewRows": {
+  "beepLabels": 131,
+  "danger": 199,
+  "speakLabels": 74
+ },
+ "seconds": 17.0,
+ "version": "v26.4.8"
+}

@@ -1,5 +1,28 @@
 # Current status
 
+## 2026-12-01: v26.4 learned models moved in (HackEye v26.4.10)
+
+The five learned models of the HackEye v26.4 pipeline now live here: tools, tests, run scripts, documentation and released weights. Everything is under **`learned/`**, start at
+[`learned/README.md`](learned/README.md); per model a README with what it is, the steps taken, how to train / evaluate / export, results and known issues. HackEye keeps what it *runs* (engine, Lab, the
+net and fine-tune modules `engine.birdseye.net` and `engine.decision.tuning`, rule scorers); this repo *trains*. Branch `v26.4`.
+
+| Model | File in `models/` | Shipped in | In HackEye | Status | Gate | Docs |
+|---|---|---|---|---|---|---|
+| Perception student (seg + depth) | `Student-HackEye26.4.2-48-736.pt`, `...-int8.mlpackage` | v26.4.2 | Lab seg / depth option | selectable, default M-1280 + DA2 | passes (seg 0.460 vs 0.422, depth, A14 33.6 ms vs 34.2) | [`learned/student`](learned/student/README.md) |
+| Learned walking speed | `Steps-HackEye26.4.4.json` | v26.4.4 | `ego.speedModel learned` | selectable, default `rule` | pose gate passes with FL0; default kept by the pre-set map rule | [`learned/position`](learned/position/README.md) |
+| Bird's-eye refiner | `BirdsEye-HackEye26.4.5-736.pt` | v26.4.5 | World map "Refined" toggle | selectable, off | fails (Chest-0004 collapses) | [`learned/birdseye`](learned/birdseye/README.md) |
+| Tracking head | `Tracks-HackEye26.4.6.pt` | v26.4.6 | `worldTracks.model learned` | selectable, default `rule` | fails | [`learned/tracking`](learned/tracking/README.md) |
+| Decision head | `Decision-HackEye26.4.8.pt` (+ distilled, replay, report) | v26.4.8 | `decision.model learned`, Retrain | selectable, default `rule` | fails | [`learned/decision`](learned/decision/README.md) |
+
+- **Pointers:** milestone and plans [`learned/docs/plans/`](learned/docs/plans/), DECISIONS entries [`learned/docs/DECISIONS-v26.4.md`](learned/docs/DECISIONS-v26.4.md), tests `learned/test.sh`, data `~/media/hackeye-models/learned/<model>/`.
+- **The v26.4.9 student candidates c1-c3** (cheaper students, all fail seg) were never released; runs and Core ML packages stay in `~/media/hackeye-models/learned/student/`.
+- **Naming rule (updated):** `<Model>-HackEye<app version 26.x.x>[-<classes>][-<train res>]`, the app version written in full (the HackEye version the model shipped in); the minor is dropped only when it is 0, so
+  `Yolo26m-sem-HackEye26.1-48-1280.pt` (= 26.1.0) keeps its name. A retrained release takes the HackEye version it ships in. The v26.4 models were renamed from `...HackEye26.4-...` / `Tracks-HackEye26.4.pt` etc.
+- **Next (from the milestone):** more wrong-verdict reviews for the decision Retrain, and the iPhone recordings (real portrait footage) for the student and the refiner. The Vistas / frames work below is unchanged.
+
+---
+
+
 **Read this first.** See `PLAN.md` for the full design/rationale. This file
 tracks what's actually been done and the exact next step, so a fresh session
 can resume without re-deriving context.
@@ -13,10 +36,11 @@ Last updated: 2026-10-26.
 | `Yolo26m-sem-HackEye26.1-48-1280.pt` | **App release** (HackEye v26.1), the model the app runs | m, 48-class merged taxonomy, 1280; the former `Yolo26m-sem-HackEye20261011-1280.pt` |
 | `Yolo26x-sem-Vistas124-HackEye-1280.pt` | **Dataset creation**: base or teacher model for curating and pre-labelling training images from the HackEye media library. Not an app release (too heavy for A14). | x, full 124-class Vistas, 1280; see "X-1280 run" below |
 
-Naming: app releases are `Yolo26<size>-sem-HackEye<app version>-<classes>-<train res>.pt`.
+Naming: app releases are `Yolo26<size>-sem-HackEye<app version>-<classes>-<train res>.pt`; since 2026-12-01 the app version is written in full (26.x.x, the minor dropped only when it is 0, so
+`...HackEye26.1-48-1280.pt` = 26.1.0), and the learned v26.4 models follow the same rule `<Model>-HackEye<26.x.x>[-<classes>][-<res>]` (see the section above).
 Dataset-creation models are `Yolo26<size>-sem-<dataset><classes>-HackEye-<train res>.pt`, with no
 app version. The 48-class merge map shares the app release's name:
-`datasets/vistas/conversion/merges/HackEye26.1-48.yaml` (formerly `merges/v1.yaml`). (The scheme is inferred from the two names above; correct it here if the
+`taxonomies/HackEye26.1-48.yaml` (formerly `merges/v1.yaml`). (The scheme is inferred from the two names above; correct it here if the
 intent differs.)
 
 The 544 fine-tune (`Yolo26m-sem-HackEye20261012-544.pt`) and the 124-class
@@ -62,6 +86,18 @@ training; then 300-500 labeled production frames for a fine-tune, oversampled
 5-10x. Decide whether pedestrian-area can merge into sidewalk (it's the one
 class the 544 fine-tune lost). Only real portrait footage can test the extra
 near-ground field of view; the sky-padded simulation can't.
+
+## Models Lab v26.1.0 (2026-10-27, branch `lab26.1`)
+
+`lab/` is a web tool for browsing, tagging and pixel-correcting HackEye26.1-124 masks (brush, region relabel, polygon/lasso,
+SAM2 click-to-outline, protect source class). It also does bulk class rules and taxonomy building: create, split, merge
+and expand classes, then save a map and export a dataset under a name the user types.
+- **Services:** compose `lab` (CPU, 127.0.0.1:8766, served on the tailnet at :8443) and `sam` (GPU, SAM2.1 large, idle
+  unload after 10 minutes).
+- **Repo restructure (7b32817):** `taxonomies/` holds `vistas124.json` and `HackEye26.1-48.yaml`, and `datasets/common/`
+  holds `taxonomy.py` and `dataset_merge.py`. The 124→48 LUT is byte-identical (sha a84b7dd1).
+- **Tests:** 35 unit tests and 10 Playwright E2E tests on a 20-frame fixture copy. The master took no test edits.
+- **Next (user):** correct masks in the lab, then run `sync_lab_edits.py`, then the Drive copy and the retrain.
 
 ## HackEye frames dataset (2026-10-26): pseudo-labelled media library
 
@@ -261,7 +297,7 @@ pedestrian-area fail as whole regions (error ~35-48% even 96+px from any
 boundary, flipping to road/sidewalk), i.e. region/context failure, not
 boundary localization.
 
-**Class merge HackEye26.1-48** (formerly "merge v1"; `datasets/vistas/conversion/merges/HackEye26.1-48.yaml`): 124 -> 48
+**Class merge HackEye26.1-48** (formerly "merge v1"; `taxonomies/HackEye26.1-48.yaml`): 124 -> 48
 classes (47 trained, only `void unlabeled` ignored). Datasets are derived,
 never hand-edited:
 
@@ -269,7 +305,7 @@ never hand-edited:
 # 768 short side (from the existing conversion)
 docker compose run --rm --entrypoint python train datasets/vistas/conversion/vistas_merge.py \
   --src /datasets/vistas-yolo --dst /datasets/vistas-yolo-merge-v1 \
-  --map datasets/vistas/conversion/merges/HackEye26.1-48.yaml --config /datasets/vistas-raw/config_v2.0.json
+  --map taxonomies/HackEye26.1-48.yaml --config /datasets/vistas-raw/config_v2.0.json
 
 # 1280 short side: re-convert from raw (upscaling the 768 set would add no detail),
 # long-side cap raised so 16:9 frames aren't shrunk below 1280 short side
@@ -277,7 +313,7 @@ docker compose run --rm --entrypoint python train datasets/vistas/conversion/vis
   --src /datasets/vistas-raw --dst /datasets/vistas-yolo-1280 --short-side 1280 --max-long-side 4096 --workers 12
 docker compose run --rm --entrypoint python train datasets/vistas/conversion/vistas_merge.py \
   --src /datasets/vistas-yolo-1280 --dst /datasets/vistas-yolo-1280-merge-v1 \
-  --map datasets/vistas/conversion/merges/HackEye26.1-48.yaml --config /datasets/vistas-raw/config_v2.0.json
+  --map taxonomies/HackEye26.1-48.yaml --config /datasets/vistas-raw/config_v2.0.json
 ```
 
 Both merged sets: 20000/20000 masks, pixel accounting OK, `vistas_verify.py
