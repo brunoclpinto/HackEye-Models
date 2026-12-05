@@ -968,3 +968,11 @@ copy, even at 64GB combined:
    checkpoints (`epoch0.pt` through `last.pt`) and the full `eval-final/`
    output directory are intact and accessible through the new `/runs`
    mount. `git status` confirms neither new directory is tracked.
+
+## 2026-12-05: GoPro-derived data deleted (user)
+HackEye moved to iPhone footage (HackEye v26.5); the GoPro library was retired. User: "no need to reproduce it, since core information changed."
+Deleted:
+- `~/media/hackeye-models/datasets/HackEye26.1-124` (curated GoPro frames + pseudo-labels; the Models Lab's only dataset; `lab` and `sam` containers stopped);
+- `~/media/hackeye-models/learned/` (student, bird's-eye, tracking, decision training sets and runs).
+
+The released models in `models/` stay; they cannot be retrained from the old data. Future datasets come from iPhone recordings. `datasets/vistas-raw` (Mapillary Vistas source) stays.
