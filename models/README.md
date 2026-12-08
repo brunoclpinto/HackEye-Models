@@ -1,7 +1,8 @@
 # models/
 
 Our trained models. Only `*HackEye*` files are tracked in git (`.gitignore`: `models/*` is ignored except `!models/*HackEye*`); base models live in `~/models`.
-Naming rule: `<Model>-HackEye<app version 26.x.x>[-<classes>][-<train res>]` (the full HackEye version the model shipped in; the minor is dropped only when 0). A retrain takes the version it ships in.
+Naming rule (from 2026-12-08): `<Model>-<prefix><version>[-<classes>][-<train res>]`, with the prefix and version of the project that trained it: **HKM** this repo's training, **HKML** the Models Lab (`lab/`). Example: `Student-HKM26.6.0-48-736.pt`. The other HackEye prefixes: **HKA** Apple app, **HKD** Android app, **HKL** the HackEye Lab. Branches use the same prefixes: `<prefix><YY>.<major>` (`HKM26.6`, `HKML26.2`).
+Files released before 2026-12-08 keep their old names, `<Model>-HackEye<app version 26.x.x>[-<classes>][-<train res>]` (the HackEye version the model shipped in).
 HackEye mounts this dir read-only as `/hackeye-models`.
 
 | File | Role | Source / docs |

@@ -4,7 +4,7 @@ A web tool for HackEye datasets. It lets you browse and tag frames, correct mask
 click-to-outline), run bulk class rules, and build taxonomies: create, split, merge and expand classes, then save a merge
 map and export it as a new dataset. The current rules (API, data model, safety) are in [CONTRACTS.md](CONTRACTS.md), the history in
 [docs/DECISIONS.md](docs/DECISIONS.md), and the approved plans plus the milestone status in [docs/plans/](docs/plans/).
-The version is in `lab/VERSION` (v26.1.2, milestone **lab26.1**, developed on branch `lab26.1`).
+The version is in `lab/VERSION`. Milestone **lab26.1** (branch `lab26.1`) is merged into `main` and closed; the next milestone's branch is `HKML26.2` (project prefixes in the [models README](../models/README.md)).
 
 **Open it at `https://megabeast.tail97a14.ts.net:8443/`** (tailnet only). That address is `tailscale serve --https=8443`
 pointing at `127.0.0.1:8766`.
