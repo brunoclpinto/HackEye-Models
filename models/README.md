@@ -20,6 +20,7 @@ HackEye mounts this dir read-only as `/hackeye-models`.
 | `Decision-HackEye26.4.8-report.json` | the training report (distillation, thresholds, fold scores) | `learned/decision/` |
 | `Depth-HKM26.1.6-fastvit-640x352.pt` | Phone depth model (FastViT-S12 + FPN, metric canonical depth, cond height/pitch), the "phone" pick (best 0019 band score, step 15000), torch checkpoint, 35 MB, sha256 `f1398dbd...` | `learned/depth/`, `learned/docs/plans/HKM26.1-D4-release-results.md` |
 | `Depth-HKM26.1.6-fastvit-640x352-int8.mlpackage/` | The same as Core ML (INT8 weights, ANE-clean, enumerated 640x352 / 352x640), 8.9 MB; A14 5.0-5.5 ms with `.cpuAndNeuralEngine` | `learned/depth/export_student.py` |
+| `Seg-Yolo26m-sem-HackEye26.1-48-<W>x<H>-<fp16\|int8>.mlpackage/` | The app seg model `Yolo26m-sem-HackEye26.1-48-1280.pt` as Core ML (4 packages: 1280x736 / 736x1280, fp16 26 MB / INT8 13 MB; RGB 0..255 in, logits `(1,48,H/8,W/8)` out), ANE-clean; references in `ref-seg/`, report `export_report_seg.json` | `learned/seg/` |
 
 The v26.4.9 student candidates (c1-c3, not released) are not here; they are run outputs in `~/media/hackeye-models/learned/student/`.
 Moved here from HackEye `models/` and `common/config/steps.json` in v26.4.10 (renamed to the full version of the release they shipped in).

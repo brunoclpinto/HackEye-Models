@@ -1,5 +1,12 @@
 # Current status
 
+## 2026-12-22: HKA26.2 seg export (Core ML of the app seg model)
+
+`Yolo26m-sem-HackEye26.1-48-1280.pt` exported for the iPhone (A14) by [`learned/seg/export_seg_coreml.py`](learned/seg/README.md): four packages `models/Seg-Yolo26m-sem-HackEye26.1-48-{1280x736,736x1280}-{fp16,int8}.mlpackage`
+(26.4 / 13.3 MB; mlprogram, iOS 17; RGB 0..255 in with the 1/255 folded into the first conv, logits `(1,48,H/8,W/8)` out; the app does upsample 8x + argmax + padding blanking as the Lab). ANE-clean op list (conv, silu, add, concat, split, max_pool,
+nearest upsample, one matmul + softmax attention block; no mul/sub/linear/gather, rank <= 4). Proxies on Linux: folded network vs Ultralytics predict 99.99 %, fp16 vs fp32 99.9 %, INT8 round trip vs fp32 98.0 - 99.0 % (95.7 % worst frame).
+References for the on-device check in `models/ref-seg/` (portrait ones are rotated landscape frames), report `models/export_report_seg.json`. Open: A14 timing and the on-device parity run (Xcode), INT8 mIoU on val.
+
 ## 2026-12-22: branch `HKM26.1` squashed into `main`
 
 HKM26.1 (phone depth model, HKM26.1.0 – HKM26.1.6 + D5) was squash-merged into `main` and the branch deleted locally and on GitHub (user). The model is `models/Depth-HKM26.1.6-fastvit-640x352*`; HackEye v26.5.21 uses it as the Lab default.
