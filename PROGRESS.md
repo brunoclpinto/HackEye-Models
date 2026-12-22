@@ -1,10 +1,14 @@
 # Current status
 
+## 2026-12-22: branch `HKM26.1` squashed into `main`
+
+HKM26.1 (phone depth model, HKM26.1.0 – HKM26.1.6 + D5) was squash-merged into `main` and the branch deleted locally and on GitHub (user). The model is `models/Depth-HKM26.1.6-fastvit-640x352*`; HackEye v26.5.21 uses it as the Lab default.
+
 ## 2026-12-01: v26.4 learned models moved in (HackEye v26.4.10)
 
 The five learned models of the HackEye v26.4 pipeline now live here: tools, tests, run scripts, documentation and released weights. Everything is under **`learned/`**, start at
 [`learned/README.md`](learned/README.md); per model a README with what it is, the steps taken, how to train / evaluate / export, results and known issues. HackEye keeps what it *runs* (engine, Lab, the
-net and fine-tune modules `engine.birdseye.net` and `engine.decision.tuning`, rule scorers); this repo *trains*. Branch `v26.4`.
+net and fine-tune modules `engine.birdseye.net` and `engine.decision.tuning`, rule scorers); this repo *trains*. Branch `v26.4` was squash-merged into `main` (474dc2f) and deleted.
 
 | Model | File in `models/` | Shipped in | In HackEye | Status | Gate | Docs |
 |---|---|---|---|---|---|---|

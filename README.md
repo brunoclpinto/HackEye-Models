@@ -30,7 +30,7 @@ Our trained models live in `models/` (only `*HackEye*` files are tracked; see **
 | `Tracks-HackEye26.4.6.pt` | v26.4.6: tracking head (association + path predictor), see [learned/tracking](learned/tracking/README.md) |
 | `Decision-HackEye26.4.8.pt` (+ `-distilled.pt`, `-replay.npz`, `-report.json`) | v26.4.8: decision head, see [learned/decision](learned/decision/README.md) |
 
-**Naming (from 2026-12-08):** `<Model>-<prefix><version>[-<classes>][-<train res>]`, with the prefix and version of the project that trained it: **HKM** this repo's training, **HKML** the Models Lab (e.g. `Student-HKM26.6.0-48-736.pt`). HackEye's other prefixes: **HKA** Apple app, **HKD** Android app, **HKL** the HackEye Lab. Branches: `<prefix><YY>.<major>`. The files below predate it and keep the old rule:
+**Naming (from 2026-12-08):** `<Model>-<prefix><version>[-<classes>][-<train res>]`, with the prefix and version of the project that trained it: **HKM** this repo's training, **HKML** the Models Lab (e.g. `Student-HKM26.1.0-48-736.pt`). HackEye's other prefixes: **HKA** Apple app, **HKD** Android app, **HKL** the HackEye Lab. Branches: `<prefix><YY>.<major>`. The files below predate it and keep the old rule:
 **Old naming:** `<Model>-HackEye<app version 26.x.x>[-<classes>][-<train res>]`. The app version is the full HackEye version the model shipped in; the minor is dropped only when it is 0
 (so `Yolo26m-sem-HackEye26.1-48-1280.pt` = v26.1.0 keeps its name). A retrain takes the HackEye version it ships in. Dataset-creation models are
 `Yolo26<size>-sem-<dataset><classes>-HackEye-<train res>.pt` (no app version). The app release's class merge map carries the same name:

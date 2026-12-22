@@ -1,7 +1,7 @@
 # models/
 
-Our trained models. Only `*HackEye*` files are tracked in git (`.gitignore`: `models/*` is ignored except `!models/*HackEye*`); base models live in `~/models`.
-Naming rule (from 2026-12-08): `<Model>-<prefix><version>[-<classes>][-<train res>]`, with the prefix and version of the project that trained it: **HKM** this repo's training, **HKML** the Models Lab (`lab/`). Example: `Student-HKM26.6.0-48-736.pt`. The other HackEye prefixes: **HKA** Apple app, **HKD** Android app, **HKL** the HackEye Lab. Branches use the same prefixes: `<prefix><YY>.<major>` (`HKM26.6`, `HKML26.2`).
+Our trained models. Only `*HackEye*` and `Depth-HKM*` files are tracked in git (`.gitignore`: `models/*` is ignored except `!models/*HackEye*` and `!models/Depth-HKM*`); base models live in `~/models`.
+Naming rule (from 2026-12-08): `<Model>-<prefix><version>[-<classes>][-<train res>]`, with the prefix and version of the project that trained it: **HKM** this repo's training, **HKML** the Models Lab (`lab/`). Example: `Student-HKM26.1.0-48-736.pt`. The other HackEye prefixes: **HKA** Apple app, **HKD** Android app, **HKL** the HackEye Lab. Branches use the same prefixes: `<prefix><YY>.<major>` (`HKM26.1`, `HKML26.2`).
 Files released before 2026-12-08 keep their old names, `<Model>-HackEye<app version 26.x.x>[-<classes>][-<train res>]` (the HackEye version the model shipped in).
 HackEye mounts this dir read-only as `/hackeye-models`.
 
@@ -18,6 +18,8 @@ HackEye mounts this dir read-only as `/hackeye-models`.
 | `Decision-HackEye26.4.8-distilled.pt` | its distilled base (what the Lab's Retrain fine-tunes from) | `learned/decision/` |
 | `Decision-HackEye26.4.8-replay.npz` | the rehearsal sample used by the fine-tune | `learned/decision/` |
 | `Decision-HackEye26.4.8-report.json` | the training report (distillation, thresholds, fold scores) | `learned/decision/` |
+| `Depth-HKM26.1.6-fastvit-640x352.pt` | Phone depth model (FastViT-S12 + FPN, metric canonical depth, cond height/pitch), the "phone" pick (best 0019 band score, step 15000), torch checkpoint, 35 MB, sha256 `f1398dbd...` | `learned/depth/`, `learned/docs/plans/HKM26.1-D4-release-results.md` |
+| `Depth-HKM26.1.6-fastvit-640x352-int8.mlpackage/` | The same as Core ML (INT8 weights, ANE-clean, enumerated 640x352 / 352x640), 8.9 MB; A14 5.0-5.5 ms with `.cpuAndNeuralEngine` | `learned/depth/export_student.py` |
 
 The v26.4.9 student candidates (c1-c3, not released) are not here; they are run outputs in `~/media/hackeye-models/learned/student/`.
 Moved here from HackEye `models/` and `common/config/steps.json` in v26.4.10 (renamed to the full version of the release they shipped in).

@@ -50,6 +50,16 @@ Files are in [`../models/`](../models/README.md) (tracked in git). A model's fil
 The v26.4.9 student candidates c1-c3 were never released; they exist only as run outputs (see [`student/README.md`](student/README.md)).
 `Yolo26m-sem-HackEye26.1-48-1280.pt` (the student's teacher and the Lab's default seg model) is a v26.1.0 model, not part of this tree.
 
+## Training rule: stop runs that stop improving (2026-12-20)
+Every training run stops as soon as validation shows one of these:
+- **Sustained overfitting:** 3 consecutive evals worse than the previous one, beyond noise.
+- **Stalled improvement:** no new best selection score for 4 evals, or for 25 % of the planned steps, whichever comes first. Tuned on HKM26.1 D2: patience 3 / 20 % would have stopped run B one eval before its best checkpoint (a single noisy eval spike), while 4 / 25 % keeps B's best and still stops A at step 3000.
+
+Rules that go with it:
+- The best checkpoint is always kept, and the log records the stop reason.
+- Every training script implements this as early stopping. Runs monitored by hand are stopped by the same rule without asking.
+- Why: GPU time on a run that won't improve is wasted. First applied to HKM26.1 D2 run A, which peaked at step 1500 of 8000 and was stopped at about step 6400.
+
 ## Naming and versioning
 `<Model>-HackEye<app version 26.x.x>[-<classes>][-<train res>]`. The app version is written in full: the HackEye version the model shipped in.
 The minor is dropped only when it is 0, so `Yolo26m-sem-HackEye26.1-48-1280.pt` (= 26.1.0) keeps its name. **A retrained release takes the
@@ -67,6 +77,7 @@ HackEye version it ships in**: train with the default names, then rename the fil
 | `birdseye/` | `ds-v1/` (1.5 GB), `runs/`, `runs.tsv`, `runs.log`, `ds-build.log` |
 | `tracking/` | `obs-v1`, `labels-v1`, `kinds-v1`, `ds-v1`, `replay/`, `runs/t1`, baseline jsons |
 | `decision/` | `obs-v2`, `labels-v2`, `rows-v1`, `runs/d1`, `runs.tsv`, logs |
+| `depth/` | HKM26.1 D0: per recording `<rec>/{meta.npz, lidar_raw.npy, masks.npy, rgb/, pose.npz, labels/, overlays/, heldout_icp.npz}` for the 4 iPhone walks, `gate_icp.{json,md}` (see [`depth/README.md`](depth/README.md)) |
 
 Not moved (stay HackEye's): `~/media/hackeye/reference` (the Lab's reference library, the teacher), `~/media/hackeye/cost` (v26.4.9 keyframe runs of the rule logic).
 

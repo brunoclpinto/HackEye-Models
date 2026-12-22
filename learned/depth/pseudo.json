@@ -1,0 +1,12 @@
+{
+ "teacher": "teacher/Depth-Teacher-HKM26.1.2-504.pt",
+ "model": {"dir": "depth-anything/DA3METRIC-LARGE", "root": "/base-models", "process_res": 504},
+ "chunk": 500,
+ "batch": 8,
+ "png_level": 3,
+ "enc": {"depth_min_cm": 1, "depth_max_cm": 65535, "unc_per_unit": 500.0},
+ "iphone": {"recs": ["0014", "0018", "0019"], "video_stride": 3, "split": {"0014": "train", "0018": "train", "0019": "val"}},
+ "sanpo": {"stride": {"real_chest": 5, "real_head": 10, "synthetic": 5}, "val_frac": 0.05, "gp_min_px": 400},
+ "vistas": {"root": "/vistas", "width": 640, "hfov_ref_fx": 903.5, "hfov_ref_w": 1280, "dirs": {"training": "train", "validation": "val"}},
+ "projection_gb_limit": 40
+}

@@ -1,0 +1,155 @@
+{
+ "seed": 0,
+ "frames": {
+  "max_video_gap_s": 0.035,
+  "rgb_w": 1280,
+  "rgb_h": 720,
+  "jpeg_quality": 95,
+  "label_w": 640,
+  "label_h": 360,
+  "yolo_model": "/hackeye-models/Yolo26m-sem-HackEye26.1-48-1280.pt",
+  "yolo_in_w": 1280,
+  "yolo_in_h": 736,
+  "yolo_batch": 8,
+  "mover_dilate_px": 6,
+  "sky_dilate_px": 2,
+  "mover_names": [
+   "person",
+   "rider",
+   "vehicle",
+   "animal"
+  ],
+  "sky_names": [
+   "nature sky"
+  ]
+ },
+ "lidar": {
+  "min_m": 0.3,
+  "max_m": 8.0,
+  "edge_abs_m": 0.1,
+  "edge_rel": 0.06,
+  "edge_dilate_px": 1,
+  "min_neighbours": 2
+ },
+ "pose": {
+  "icp_stride": 3,
+  "map_frames": 12,
+  "keyframe_every": 3,
+  "icp_iters": 8,
+  "max_corr_m": 0.4,
+  "min_corr_m": 0.08,
+  "huber_m": 0.03,
+  "vel_smooth": 0.8,
+  "min_points": 300,
+  "normal_max_step": 0.25,
+  "stationary_energy": 1.5,
+  "stationary_min_s": 1.0,
+  "zupt_sigma_m": 0.002,
+  "smooth_icp_sigma_m": 0.02,
+  "smooth_weak_axis_sigma_m": 0.25,
+  "gps_window_s": 60.0,
+  "gps_stride_s": 30.0,
+  "gps_sigma_scale": 1.0,
+  "gps_min_hacc_m": 20.0,
+  "use_vo": true,
+  "vo_max_features": 400,
+  "vo_quality": 0.005,
+  "vo_min_dist_px": 12,
+  "vo_fb_px": 0.5,
+  "vo_min_inliers": 40,
+  "vo_huber_px": 1.0,
+  "vo_sigma_px": 2.0,
+  "rot_time_offset_s": -0.035,
+  "icp_sigma_m": 0.03,
+  "prior_sigma_t_m": 0.01,
+  "rot_sigma_rad": 0.0087,
+  "vo_icp_sigma_m": 0.5,
+  "rot_tilt_max_deg": 12.0,
+  "rot_yaw_max_deg": 12.0,
+  "along_from_visual": true,
+  "along_dir_frames": 15,
+  "along_sigma_m": 0.001,
+  "speed_window_s": 2.0,
+  "attitude_tau_s": 20.0
+ },
+ "accumulate": {
+  "past_s": 5.0,
+  "future_s": 25.0,
+  "voxel_m": 0.05,
+  "block_s": 4.0,
+  "min_views": 2,
+  "agree_abs_m": 0.03,
+  "agree_rel": 0.015,
+  "label_w": 640,
+  "label_h": 360,
+  "splat_radius": 1,
+  "occlusion_rel": 0.03,
+  "occlusion_abs_m": 0.1,
+  "max_label_m": 40.0,
+  "min_label_m": 0.3,
+  "min_frame_dt_s": 0.0,
+  "frustum_margin_px": 8,
+  "heldout_exclude_s": 0.5,
+  "heldout_every": 15,
+  "workers": 11,
+  "rmax_px": 8,
+  "patch_tol_m": 0.15,
+  "patch_tol_rel": 0.02,
+  "own_lidar_nb_px": 3,
+  "map_nb_px": 1,
+  "map_nb_abs_m": 0.3,
+  "map_nb_rel": 0.1,
+  "heldout_exclude_far_s": 3.0,
+  "struct_min_h_m": 0.3,
+  "heldout_exclude_long_s": 3.0,
+  "cluster_gap_rel": 0.03
+ },
+ "gate": {
+  "overlap_m": [
+   2.0,
+   6.0
+  ],
+  "median_absrel": 0.03,
+  "p90_absrel": 0.08,
+  "bands_m": [
+   0,
+   5,
+   10,
+   20,
+   30
+  ],
+  "long_band_m": [
+   2.0,
+   8.0
+  ],
+  "travel_median": [
+   0.97,
+   1.03
+  ],
+  "travel_p10_p90": [
+   0.92,
+   1.08
+  ],
+  "travel_max_hacc_m": 8.0,
+  "travel_min_gps_m": 30.0,
+  "travel_window_s": 60.0,
+  "travel_stride_s": 30.0,
+  "height_scale_da3": 1.055,
+  "skip_start_s": 20.0,
+  "travel_bootstrap": 2000,
+  "travel_relaxed_abs": 0.05
+ },
+ "curate": {
+  "stride": 3,
+  "baseline_s": 3.0,
+  "window_s": 1.0,
+  "min_struct_px": 300,
+  "band_m": [
+   2.0,
+   8.0
+  ],
+  "median_absrel": 0.03,
+  "p90_absrel": 0.1,
+  "max_px_per_class": 4000
+ }
+}

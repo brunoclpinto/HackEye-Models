@@ -1,0 +1,39 @@
+{
+ "seed": 0,
+ "model": {"cand": "zip15", "size": [512, 288], "cond": true},
+ "cands": {
+  "zip10": {"lr_encoder": 1e-3, "lr_decoder": 1e-3, "weight_decay": 0.02, "batch_size": 24},
+  "zip15": {"lr_encoder": 1e-3, "lr_decoder": 1e-3, "weight_decay": 0.02, "batch_size": 24},
+  "zip20": {"lr_encoder": 1e-3, "lr_decoder": 1e-3, "weight_decay": 0.02, "batch_size": 24},
+  "fastvit": {"lr_encoder": 2e-4, "lr_decoder": 1e-3, "weight_decay": 0.02, "batch_size": 24},
+  "da3s": {"lr_encoder": 5e-5, "lr_decoder": 5e-4, "weight_decay": 0.01, "batch_size": 16}
+ },
+ "paths": {"pseudo": "/depth/pseudo", "teacher_cfg": "teacher.json", "out": "/depth/student", "vistas": "/vistas"},
+ "data": {
+  "train_recs": ["0014", "0018"],
+  "val_rec": "0019",
+  "test_rec": "0021",
+  "sanpo_labels": "both",
+  "mix": {"lidar": 0.30, "iphone_pseudo": 0.15, "sanpo_real_chest": 0.20, "sanpo_real_head": 0.12, "sanpo_synthetic": 0.08, "vistas": 0.15},
+  "pair_prob": 0.35, "pair_gap_rows": [1, 2, 3], "pair_max_dt_s": 0.6,
+  "cam_height_m": {"iphone_chest": 1.35, "real_chest": 1.34, "real_head": 1.67, "synthetic": null, "vistas": null},
+  "cond_dropout": 0.15
+ },
+ "aug": {
+  "p_crop": 0.6, "crop_min": 0.5,
+  "p_pitch": 0.6, "pitch_max_deg": 20.0, "p_roll": 0.4, "roll_sd_deg": 2.5, "roll_max_deg": 6.0,
+  "p_flip": 0.5,
+  "p_color": 0.8, "brightness": 0.25, "contrast": 0.2, "saturation": 0.2, "gamma": 0.15, "noise_sd": 0.01
+ },
+ "loss": {
+  "lidar_weight": 3.0, "silog_weight": 0.5, "silog_lambda": 0.5, "label_min_m": 0.3, "min_px": 64,
+  "pseudo_weight": 1.0, "nll_b_min": 0.05, "nll_k": 1.0, "nll_b_max": 0.6, "pseudo_min_m": 0.3, "pseudo_max_m": 80.0,
+  "sanpo_gt_weight": 1.0, "sanpo_head_weight": 0.3, "head_agree_ln": 0.3,
+  "grad_weight": 1.0, "grad_scales": [1, 2, 4], "grad_max_unc": 0.15,
+  "temporal_weight": 0.5,
+  "ssi_weight": 0.5
+ },
+ "optim": {"warmup_steps": 300, "min_lr_frac": 0.02, "grad_clip": 1.0, "betas": [0.9, 0.999]},
+ "train": {"steps": 40000, "workers": 10, "eval_every": 2000, "log_every": 50, "min_free_vram_gib": 6, "stop_patience": 4, "stop_frac": 0.25, "amp": true, "ema": 0.0},
+ "select": {"bands": ["0-3", "3-6", "6-10", "10-20"], "sanpo": "sanpo-real_chest", "sanpo_weight": 0.5}
+}
